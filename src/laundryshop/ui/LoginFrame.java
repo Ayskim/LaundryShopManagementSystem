@@ -73,8 +73,11 @@ public class LoginFrame extends JFrame {
 
         if (role == null) {
             JOptionPane.showMessageDialog(this, "Invalid username or password.");
+        } else if (role.equals("CUSTOMER")) {
+            new CustomerDashboardFrame().setVisible(true);
+            dispose();
         } else {
-            JOptionPane.showMessageDialog(this, "Login successful. Account type: " + role);
+            JOptionPane.showMessageDialog(this, "This branch is for the customer interface.");
         }
     }
 }
