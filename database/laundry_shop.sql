@@ -113,3 +113,17 @@ WHERE NOT EXISTS (SELECT 1 FROM inventory WHERE item_name = 'Fabric Conditioner'
 INSERT INTO inventory (item_name, quantity, unit, reorder_level)
 SELECT 'Plastic Packaging', 0, 'pieces', 20
 WHERE NOT EXISTS (SELECT 1 FROM inventory WHERE item_name = 'Plastic Packaging');
+
+INSERT INTO users (username, password_hash, role)
+SELECT 'admin', SHA2('admin123', 256), 'ADMIN'
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'admin');
+
+INSERT INTO users (username, password_hash, role)
+SELECT 'customer', SHA2('customer123', 256), 'CUSTOMER'
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'customer');
+
+INSERT INTO customers (user_id, first_name, last_name, phone, email, address)
+SELECT user_id, 'Sample', 'Customer', '09123456789', 'customer@example.com', 'Santa Rosa, Laguna'
+FROM users
+WHERE username = 'customer'
+AND NOT EXISTS (SELECT 1 FROM customers WHERE user_id = users.user_id);
