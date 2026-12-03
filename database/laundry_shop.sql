@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS notifications (
 );
 
 INSERT INTO services (service_name, description, price_per_kg)
-SELECT 'Wash, Dry and Fold', 'Regular laundry service',  เป็น 35.00
+SELECT 'Wash, Dry and Fold', 'Regular laundry service', 35.00
 WHERE NOT EXISTS (SELECT 1 FROM services WHERE service_name = 'Wash, Dry and Fold');
 
 INSERT INTO services (service_name, description, price_per_kg)
